@@ -5,6 +5,42 @@ All notable changes to the `Mafesoft.TinyCsv*` packages (`Mafe.TinyCsv*` up to 3
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.2.0] - 2026-11-18
+
+### Added
+
+- Write records without a model: `TinyCsvRecords.SaveToFile`, `SaveToStream`, `SaveToFileAsync`, `SaveToStreamAsync`
+  and `GetAllText` for a `DataTable`, an `IDataReader` (streamed, `DbDataReader.ReadAsync` when available),
+  `IEnumerable<IDictionary<string, object?>>` and `IEnumerable<dynamic>` (`ExpandoObject`, the dictionaries read by
+  `LoadFromFile`, anonymous types). The header comes from the columns or from the keys of the first record;
+  `CsvRecordOptions.ColumnsToWrite` sets an explicit list and order. The values follow the rules of the typed writer
+  (`Culture`, `QuoteMode`, `InjectionProtection`, `NullValueOnWrite`, `WriteByteOrderMark`, `WriteSeparatorLine`;
+  `byte[]` as Base64). ([#78](https://github.com/fmazzant/TinyCsv/issues/78))
+- `IDataReader` over a CSV file, for `SqlBulkCopy` and `DataTable.Load`: `TinyCsvDbDataReader`
+  (`Mafesoft.TinyCsv.Data`) reads the records one at a time, with the columns known before the first `Read`.
+  `TinyCsvRecords.CreateDataReader(path | Stream | TextReader)` gives string values; `TinyCsv<T>.CreateDataReader(...)`
+  (also as an extension of `ITinyCsv<T>`) gives the property values of the models, converted by the column converters,
+  `Nullable<T>` columns reported as `T` and null as `DBNull`. ([#77](https://github.com/fmazzant/TinyCsv/issues/77))
+- `CsvRecordOptions.ColumnTypes` (column name → type): typed columns in the untyped data reader and in
+  `LoadDataTable*`, instead of all-string columns. Values converted with `Culture`, an empty field is `DBNull`, an
+  invalid one throws `InvalidColumnValueException` with `RowIndex` and `ColumnName`. ([#77](https://github.com/fmazzant/TinyCsv/issues/77))
+- `Mafesoft.TinyCsv.AspNetCore` (.NET 8 and 10): return and read CSV in ASP.NET Core ([#76](https://github.com/fmazzant/TinyCsv/issues/76)):
+  - minimal APIs: `Results.Extensions.Csv(csv, records, fileDownloadName)` streams `IEnumerable<T>` or
+    `IAsyncEnumerable<T>` as `text/csv` with `Content-Disposition: attachment`;
+  - uploads: `ITinyCsv<T>.LoadFromFormFileAsync(IFormFile)` and `LoadFromRequestAsync(HttpRequest)`;
+  - MVC: `AddControllers().AddTinyCsvFormatters()` adds the `text/csv` input and output formatters (and the `csv`
+    format for `[FormatFilter]`);
+  - bad data as a 400 `ProblemDetails` with `row`, `column` and `value`: `TinyCsvProblemDetails.Create(exception)`,
+    `Results.Extensions.CsvProblem(exception)`, and `AddTinyCsvProblemDetails()` with `app.UseExceptionHandler()`.
+
+### Changed
+
+- `Mafesoft.TinyCsv.AspNetCore` references the `Microsoft.AspNetCore.App` shared framework on .NET 8 and 10;
+  `netstandard2.0` keeps only the dependency injection registration.
+- The field escaping of the typed writer is shared with the records writer. The output is unchanged.
+- README: "Write records without a model", "IDataReader and SqlBulkCopy" and the ASP.NET Core sections; the
+  `CsvSampleMinimalWebApiApp` sample shows download, upload, MVC formatters and `ProblemDetails`.
+
 ## [4.1.0] - 2026-11-14
 
 ### Added
