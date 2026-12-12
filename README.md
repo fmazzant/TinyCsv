@@ -65,15 +65,15 @@ If TinyCsv is useful to you, consider [supporting the project](#support). ☕
 | Async streaming (`IAsyncEnumerable`) | ✅ every target | ✅ | ⚠️ | ✅ | ❌ |
 | Per-row error handling | ✅ | ✅ | ❌ | ⚠️ | ⚠️ |
 | Records without a model / `DataTable` | ✅ | ✅ | ⚠️ | ✅ | ❌ |
-| `IDataReader` (SqlBulkCopy) | planned ([#77](https://github.com/fmazzant/TinyCsv/issues/77)) | ✅ | ❌ | ✅ | ❌ |
+| `IDataReader` (SqlBulkCopy) | ✅ `CreateDataReader` | ✅ | ❌ | ✅ | ❌ |
 | CSV injection protection | ✅ `InjectionProtection` | ✅ | ❌ | ❌ | n/a |
-| ASP.NET Core integration | ✅ DI; results/formatters planned ([#76](https://github.com/fmazzant/TinyCsv/issues/76)) | ❌ | ❌ | ❌ | ❌ |
-| Native AOT / trimming | to evaluate ([#84](https://github.com/fmazzant/TinyCsv/issues/84)) | ⚠️ | ✅ | ✅ | ⚠️ |
+| ASP.NET Core integration | ✅ DI, CSV results and uploads (.NET 8+) | ❌ | ❌ | ❌ | ❌ |
+| Native AOT / trimming | ❔ | ⚠️ | ✅ | ✅ | ⚠️ |
 | `netstandard2.0` (.NET Framework 4.6.2+) | ✅ | ✅ | ❌ | ✅ | ✅ |
-| Immutable models (records, constructor parameters, `init`) | ❌ requires `new()`; to evaluate ([#83](https://github.com/fmazzant/TinyCsv/issues/83)) | ✅ | n/a, manual | ❔ | ❌ |
+| Immutable models (records, constructor parameters, `init`) | ❌ requires `new()` | ✅ | n/a, manual | ❔ | ❌ |
 | Alternative header names for a column | ✅ `Name("Id", "ID")`, `WithNames`, `[Column(names: ...)]` | ✅ `Name("Id", "ID")` | ⚠️ manual | ❔ | ❌ by index |
-| Several record types in the same file | ❌ to evaluate ([#101](https://github.com/fmazzant/TinyCsv/issues/101)) | ✅ | ⚠️ manual | ⚠️ manual | ❌ |
-| Write without a model (dictionaries, `dynamic`, `DataTable`) | ❌ read only; planned ([#78](https://github.com/fmazzant/TinyCsv/issues/78)) | ✅ | ✅ by column name | ✅ from a `DbDataReader` | ❌ |
+| Several record types in the same file | ❌ | ✅ | ⚠️ manual | ⚠️ manual | ❌ |
+| Write without a model (dictionaries, `dynamic`, `DataTable`) | ✅ `TinyCsvRecords` | ✅ | ✅ by column name | ✅ from a `DbDataReader` | ❌ |
 | Configuration hooks (header validation, missing fields, ...) | ⚠️ `HeaderNameComparer`, `SkipRow`, `BadDataFound`, ignored, optional and default columns | ✅ many | ❌ | ❔ | ❌ |
 | Allocations when writing (100,000 rows, [benchmark](#performance)) | ✅ 0.01 MB | ⚠️ 25.2 MB | ✅ 0.02 MB | ✅ 0.05 MB | n/a |
 | Parallel parsing | ❌ not planned | ❌ | ✅ `ParallelEnumerate` | ❌ | ✅ degree of parallelism |
