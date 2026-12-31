@@ -285,7 +285,7 @@ These examples, and others, are in [CsvSampleConsoleApp](samples/CsvSampleConsol
 
 ## [3.2]
 
-3.2 adds the `ValidateValues` and `BadDataFound` options (see [Bad data](README.md#bad-data)). Furthermore:
+3.2 adds the `ValidateValues` and `BadDataFound` options (see [Bad data](README.md#error-handling)). Furthermore:
 
 | Area | 3.1 | 3.2 |
 |---|---|---|

@@ -43,6 +43,7 @@ await foreach (var product in csv.LoadFromFileAsync("products.csv"))
     Console.WriteLine($"{product.Id} {product.Name} {product.Price}");
 }
 
+var products = new List<Product> { new Product { Id = 1, Name = "Pen", Price = 1.5m } };
 csv.Save("products_export.csv", products);
 ```
 

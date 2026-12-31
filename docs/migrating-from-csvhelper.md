@@ -1,6 +1,6 @@
 # Migrating from CsvHelper
 
-This guide is for TinyCsv 4.0 (`Mafesoft.TinyCsv`).
+This guide is for TinyCsv 4.x (`Mafesoft.TinyCsv`), up to 4.2.
 
 This guide maps the most common [CsvHelper](https://joshclose.github.io/CsvHelper/) code to TinyCsv.
 TinyCsv has a smaller API: one object, `TinyCsv<T>`, configured once with its options, that reads and writes the whole file.
@@ -12,7 +12,7 @@ dotnet remove package CsvHelper
 dotnet add package Mafesoft.TinyCsv
 ```
 
-The namespaces are `Mafesoft.TinyCsv`, `Mafesoft.TinyCsv.Attributes`, `Mafesoft.TinyCsv.Conversions` and `Mafesoft.TinyCsv.Exceptions`.
+The namespaces are `Mafesoft.TinyCsv`, `Mafesoft.TinyCsv.Attributes`, `Mafesoft.TinyCsv.Conversions`, `Mafesoft.TinyCsv.Exceptions` and `Mafesoft.TinyCsv.Data` (the `IDataReader`).
 
 ## The defaults are different
 
@@ -59,9 +59,10 @@ var products = csv.LoadFromFile("products.csv").ToList();
 | `new CsvReader(new StreamReader(path), ...)` + `GetRecords<T>()` | `LoadFromFile(path)` |
 | `new CsvReader(streamReader, ...)` + `GetRecords<T>()` | `LoadFromStream(streamReader)` / `LoadFromStream(stream)` |
 | `new CsvReader(new StringReader(text), ...)` + `GetRecords<T>()` | `LoadFromText(text)` |
-| `GetRecordsAsync<T>()` | `LoadFromFileAsync(path)` (an `IAsyncEnumerable<T>` on .NET 5+ and .NET Standard 2.1) |
+| `GetRecordsAsync<T>()` | `LoadFromFileAsync(path)` (an `IAsyncEnumerable<T>` on every target framework) |
 | `GetRecords<dynamic>()` | `new TinyCsvRecords(...).LoadDynamicFromFile(path)`, or `LoadFromFile(path)` for dictionaries |
 | `CsvDataReader` + `DataTable.Load` | `new TinyCsvRecords(...).LoadDataTableFromFile(path)` |
+| `CsvDataReader` (i.e. for `SqlBulkCopy`) | `new TinyCsvRecords(...).CreateDataReader(path)`, or `csv.CreateDataReader(path)` with a model, see [IDataReader and SqlBulkCopy](../README.md#idatareader-and-sqlbulkcopy) |
 | `csv.Read()` + `csv.GetField(i)` | `GetAllLinesAndFieldsFromFile(path)`, each item is the `string[]` of a row |
 
 Async:
@@ -240,11 +241,11 @@ TinyCsv:
 ```c#
 public class Base64Converter : IValueConverter
 {
-    public object ConvertBack(string value, Type targetType, object parameter, IFormatProvider provider)
-        => Encoding.UTF8.GetString(Convert.FromBase64String(value));
+    public object? ConvertBack(string value, Type targetType, object? parameter, IFormatProvider provider)
+        => Encoding.UTF8.GetString(System.Convert.FromBase64String(value));
 
-    public string Convert(object value, object parameter, IFormatProvider provider)
-        => Convert.ToBase64String(Encoding.UTF8.GetBytes($"{value}"));
+    public string? Convert(object? value, object? parameter, IFormatProvider provider)
+        => System.Convert.ToBase64String(Encoding.UTF8.GetBytes($"{value}"));
 }
 ```
 
@@ -303,11 +304,11 @@ var csv = new TinyCsv<Product>(options =>
 
 CsvHelper has no events on the records. TinyCsv raises an event for each row when `EnableHandlers` is true:
 `Handlers.Read.RowHeader`, `RowReading`, `RowRead` and `Handlers.Write.RowHeader`, `RowWriting`, `RowWritten`.
-See [Event handlers](../README.md#event-handlers).
+See [Events](../README.md#events).
 
 ## What TinyCsv does not do
 
-- anonymous types: TinyCsv maps to a class with a parameterless constructor, or reads the records without a model with `TinyCsvRecords`;
-- writing dynamic records and dictionaries;
+- reading into anonymous types: TinyCsv maps to a class with a parameterless constructor, or reads the records without a model with `TinyCsvRecords`
+  (dynamic records, dictionaries and anonymous types can be written, see [Write records without a model](../README.md#write-records-without-a-model));
 - constructor mapping (records with a primary constructor and no setters);
 - reading field by field with `Read()`/`GetField<T>()`: use `GetAllLinesAndFieldsFromFile` to get the raw fields of each row.

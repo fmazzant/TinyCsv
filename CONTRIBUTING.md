@@ -65,5 +65,5 @@ Breaking changes are accepted only in a major version, with a note in the **Migr
    The *NuGet* workflow (`.github/workflows/nuget.yml`) checks the versions, runs the tests, publishes both packages
    with NuGet Trusted Publishing (environment `production`, no API key) and creates the GitHub Release with the notes
    of the `## [x.y.z]` section of the CHANGELOG (a missing section does not stop the publish).
-4. After the first release of a major version, set `PackageValidationBaselineVersion` in `src/Directory.Build.props`
-   to the released version, to catch accidental breaking changes in the minor versions.
+4. After every release, set `PackageValidationBaselineVersion` in `src/Directory.Build.props`
+   to the released version, to catch accidental breaking changes in the next versions.
