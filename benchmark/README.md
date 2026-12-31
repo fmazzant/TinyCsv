@@ -21,7 +21,7 @@
 
 TinyCsv, CsvHelper, FileHelpers, TinyCsvParser and RecordParser map the columns to the properties (FileHelpers to the fields of its record class).
 Sylvan and Sep are used with a hand written mapping, as their documentation suggests:
-they are lower level libraries, so they are the reference of the fastest possible result.
+they are lower level libraries built for raw speed, so they are the speed reference (see the [results](#results)).
 Csv, NReco.Csv, LumenWorks and `TextFieldParser` (the parser of `Microsoft.VisualBasic.FileIO`, in the .NET runtime) return the values as strings,
 that are converted by the same hand written mapping.
 TinyCsvParser, LumenWorks and `TextFieldParser` only read.

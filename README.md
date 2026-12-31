@@ -38,6 +38,7 @@ If TinyCsv is useful to you, consider [supporting the project](#support). ☕
 - [Migrating from CsvHelper](#migrating-from-csvhelper)
 - [Build and test](#build-and-test)
 - [Contributing](#contributing)
+- [Support](#support)
 - [License](#license)
 
 ## Why TinyCsv
@@ -85,10 +86,12 @@ Compared with the versions used in the [benchmark](benchmark/TinyCsv.Benchmarks/
 CsvHelper 33.1, Sep 0.11, Sylvan.Data.Csv 1.4, TinyCsvParser 3.0. The speed is in [Performance](#performance).
 The last rows list what the alternatives have and TinyCsv does not (or only partially), so that the comparison is not one-sided.
 
-**When to choose something else:** if only the raw speed on .NET 8+ matters and you map the columns by hand,
-[Sep](https://github.com/nietras/Sep) is hard to beat; for the largest feature set and ecosystem (dynamic class maps,
-type converters for everything, many configuration hooks), [CsvHelper](https://joshclose.github.io/CsvHelper/) is the reference;
-for `IDataReader`/`DbDataReader` scenarios (SqlBulkCopy), [Sylvan.Data.Csv](https://github.com/MarkPflug/Sylvan) today.
+**When to choose something else:** in the [benchmark](#performance) TinyCsv, with its typed mapping, reads and writes
+faster than [Sep](https://github.com/nietras/Sep) used with a hand written mapping, and [Sylvan.Data.Csv](https://github.com/MarkPflug/Sylvan)
+reads a little faster than TinyCsv. Sep and Sylvan win where the table says so: zero-copy `Span<char>` access to the fields,
+Native AOT and trimming, and (Sep) parallel parsing; choose them when you want that low-level control and map the columns by hand.
+For the largest feature set and ecosystem (dynamic class maps, type converters for everything, many configuration hooks,
+immutable models, several record types in the same file), [CsvHelper](https://joshclose.github.io/CsvHelper/) is the reference.
 
 ## Packages
 
