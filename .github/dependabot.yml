@@ -1,16 +1,13 @@
 # Dependabot version updates.
 #
 # Minor and patch updates of NuGet arrive grouped in one weekly pull request; majors are ignored
-# (they are done by hand). The directories are globs, so a new project is covered without touching this file.
+# (they are done by hand). One directory, "/": Dependabot discovers every project beneath it, and the versions live
+# in the one Directory.Packages.props. Several directories sharing that file make Dependabot edit it once per
+# directory, and the pull request is lost (or carries only part of the updates).
 version: 2
 updates:
   - package-ecosystem: nuget
-    directories:
-      - "/"
-      - "/src/*"
-      - "/tests/*"
-      - "/samples/*"
-      - "/benchmark/*"
+    directory: "/"
     schedule:
       interval: weekly
       day: monday
