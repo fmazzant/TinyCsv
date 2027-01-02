@@ -232,7 +232,7 @@ public sealed class TinyCsvParserMapping : global::TinyCsvParser.CsvMapping<Mode
         MapProperty(5, m => m.CreatedOn, new global::TinyCsvParser.TypeConverters.DateTimeConverter("yyyy-MM-dd", CultureInfo.InvariantCulture));
         MapProperty(6, m => m.Active);
         // the string converter does not unescape the double quotes of a quoted value, CsvRow.GetString does
-        MapUsing((Model model, ref global::CsvRow row) =>
+        MapUsing((Model model, ref global::TinyCsvParser.Models.CsvRow row) =>
         {
             model.Notes = row.GetString(7);
             return global::TinyCsvParser.Models.MapUsingResult.Success();
